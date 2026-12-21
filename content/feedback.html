@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="eBairro">
+        <title>eBairro</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../style.css">
+        <link rel="icon" type="image/x-icon" href="../assets/icon.ico">
+    </head>
+    <body>
+        <header>
+            <a class="logo" href="../index.html">
+                <img src="../assets/ebairro_logo.png" alt="Logo eBairro">
+            </a>
+            <nav class="navbar" aria-label="Principal">
+                <a href="post.html">Relatar</a>
+                <a href="issues.html">Situações</a>
+                <a href="feedback.html">Feedback</a>
+                <a href="../internal/signin.html">Gestores</a>
+            </nav>
+        </header>
+        <main>
+            <section class="feedback">
+                <h1>Feedback</h1>
+                <p class="feedback-intro">Muito obrigado pela sua visita! Agora conte como você chegou até aqui e o que achou desta ideia.</p>
+                <form class="feedback-form" id="form-feedback">
+                    <div class="field">
+                        <label for="nome">Seu nome <span class="required" aria-hidden="true">*</span></label>
+                        <input type="text" id="nome" name="nome" placeholder="Nome" autocomplete="name" maxlength="100" required>
+                    </div>
+                    <div class="field">
+                        <label for="origem">Como você chegou ao sistema? <span class="required" aria-hidden="true">*</span></label>
+                        <select id="origem" name="origem" required>
+                            <option value="" selected disabled>Selecione uma opção</option>
+                            <option value="linkedin">LinkedIn</option>
+                            <option value="github">GitHub</option>
+                            <option value="terceiros">Terceiros</option>
+                            <option value="outros">Outros</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="mensagem">O seu feedback <span class="required" aria-hidden="true">*</span></label>
+                        <textarea id="mensagem" name="mensagem" rows="6" placeholder="Informe aqui o que achou de nossa ideia e de sua experiência com o sistema." maxlength="2000" required></textarea>
+                    </div>
+                    <p class="form-note"><span class="required" aria-hidden="true">*</span> Campo obrigatório</p>
+                    <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+                    <button type="submit" class="btn-submit" id="btn-enviar">Enviar feedback</button>
+                </form>
+            </section>
+        </main>
+        <footer>
+            <h3>2026 &copy; Rafael D. Vidal</h3>
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+        <script src="../script/supabase-client.js"></script>
+        <script src="../script/feedback.js"></script>
+    </body>
+</html>

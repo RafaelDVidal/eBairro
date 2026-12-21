@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>eBairro</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../style.css">
+        <link rel="icon" type="image/x-icon" href="../assets/icon.ico">
+    </head>
+    <body>
+        <header>
+            <a class="logo" href="../index.html">
+                <img src="../assets/ebairro_logo.png" alt="Logo eBairro">
+            </a>
+            <nav class="navbar" aria-label="Principal">
+                <a href="post.html">Relatar</a>
+                <a href="issues.html">Situações</a>
+                <a href="feedback.html">Feedback</a>
+                <a href="../internal/signin.html">Gestores</a>
+            </nav>
+        </header>
+        <main>
+            <section class="issue-detail">
+                <a class="back-link" href="issues.html">&larr; Voltar para as situações</a>
+                <article class="issue-detail-card" id="issue-content" aria-live="polite">
+                    <p class="state-message">Carregando situação...</p>
+                </article>
+            </section>
+        </main>
+        <footer>
+            <h3>2026 &copy; Rafael D. Vidal</h3>
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+        <script src="../script/supabase-client.js"></script>
+        <script src="../script/issue-common.js"></script>
+        <script src="../script/issue-detail.js"></script>
+    </body>
+</html>
