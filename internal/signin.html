@@ -23,10 +23,10 @@
                         <input type="email" id="email" name="email" placeholder="seu@email.com" autocomplete="username" required>
                     </div>
                     <div class="field">
-                        <label for="senha">Senha</label>
+                        <label for="password">Senha</label>
                         <div class="password-wrap">
-                            <input type="password" id="senha" name="senha" placeholder="Sua senha" autocomplete="current-password" required>
-                            <button type="button" id="ver-senha" class="toggle-password" aria-label="Mostrar senha" aria-pressed="false">
+                            <input type="password" id="password" name="password" placeholder="Sua senha" autocomplete="current-password" required>
+                            <button type="button" id="toggle-password" class="toggle-password" aria-label="Mostrar senha" aria-pressed="false">
                                 <svg class="icon-on" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
                                     <circle cx="12" cy="12" r="3"/>
@@ -41,13 +41,13 @@
                         </div>
                     </div>
                     <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
-                    <button type="submit" class="btn-submit" id="btn-entrar">Entrar</button>
+                    <button type="submit" class="btn-submit" id="btn-login">Entrar</button>
                 </form>
             </section>
         </main>
         <script>
-            const passwordField = document.getElementById('senha');
-            const seeButton = document.getElementById('ver-senha');
+            const passwordField = document.getElementById('password');
+            const seeButton = document.getElementById('toggle-password');
             seeButton.addEventListener('click', () => {
                 const wasVisible = passwordField.type === 'text';
                 passwordField.type = wasVisible ? 'password' : 'text';

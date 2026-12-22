@@ -1,28 +1,28 @@
 // Proteção de sessão
 
-const PAGINA_LOGIN = 'signin.html';
+const LOGIN_PAGE = 'signin.html';
 
-async function voltarParaLogin() {
+async function goToLogin() {
     await db.auth.signOut({ scope: 'local' });
-    window.location.replace(PAGINA_LOGIN);
+    window.location.replace(LOGIN_PAGE);
 }
 
 (async () => {
     const { data, error } = await db.auth.getUser();
     if (error || !data.user) {
-        voltarParaLogin();
+        goToLogin();
         return;
     }
     document.documentElement.hidden = false;
 })();
 
-db.auth.onAuthStateChange((evento) => {
-    if (evento === 'SIGNED_OUT') window.location.replace(PAGINA_LOGIN);
+db.auth.onAuthStateChange((event) => {
+    if (event === 'SIGNED_OUT') window.location.replace(LOGIN_PAGE);
 });
 
-document.querySelectorAll('[data-sair]').forEach((botao) => {
-    botao.addEventListener('click', async () => {
+document.querySelectorAll('[data-logout]').forEach((button) => {
+    button.addEventListener('click', async () => {
         await db.auth.signOut();
-        window.location.replace(PAGINA_LOGIN);
+        window.location.replace(LOGIN_PAGE);
     });
 });

@@ -28,8 +28,8 @@
                 <p class="projects-intro">Busque situações por todo o Brasil</p>
                 <form class="search-bar" role="search">
                     <div class="field">
-                        <label for="uf">Estado</label>
-                        <select id="uf" name="uf">
+                        <label for="state">Estado</label>
+                        <select id="state" name="state">
                             <option value="" selected>Todos</option>
                             <option value="AC">Acre</option>
                             <option value="AL">Alagoas</option>
@@ -62,11 +62,11 @@
                     </div>
                     <div class="field">
                         <div class="field-label-row">
-                            <label for="cidade">Município</label>
-                            <p class="field-error" id="cidade-erro" aria-live="polite" hidden></p>
+                            <label for="city">Município</label>
+                            <p class="field-error" id="city-error" aria-live="polite" hidden></p>
                         </div>
-                        <input type="text" id="cidade" name="cidade" list="cidades" placeholder="Selecione uma UF primeiro" autocomplete="off" data-placeholder-pronto="Todas as cidades (digite para filtrar)" aria-describedby="cidade-erro" disabled>
-                        <datalist id="cidades"></datalist>
+                        <input type="text" id="city" name="city" list="cities" placeholder="Selecione uma UF primeiro" autocomplete="off" data-ready-placeholder="Todas as cidades (digite para filtrar)" aria-describedby="city-error" disabled>
+                        <datalist id="cities"></datalist>
                     </div>
                     <div class="field">
                         <label for="status">Status</label>

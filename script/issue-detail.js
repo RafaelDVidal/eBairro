@@ -1,4 +1,4 @@
-// Scripts para um detalhamento de uma situação
+// Scripts de detalhamento de uma situação
 
 const DETAIL_COLUMNS = 'id, created_at, name, description, link, state, municipality, location, reference_point, solved';
 
@@ -65,6 +65,10 @@ function renderIssue(issue) {
         createStatusBadge(issue.solved),
         details
     );
+
+    if (!issue.solved) {
+        issueContent.append(createSolutionRequestBlock(issue.id));
+    }
 }
 
 async function loadIssue() {

@@ -27,14 +27,14 @@
             <section class="feedback">
                 <h1>Relatar</h1>
                 <p class="feedback-intro">Identificou uma situação? Relate-o aqui, e analisaremos para preparar a publicação.</p>
-                <form class="feedback-form" id="form-relato">
+                <form class="feedback-form" id="form-issue">
                     <div class="field">
-                        <label for="titulo">A situação <span class="required" aria-hidden="true">*</span></label>
-                        <input type="text" id="titulo" name="titulo" placeholder="Resuma o problema em poucas palavras" maxlength="100" required>
+                        <label for="name">A situação <span class="required" aria-hidden="true">*</span></label>
+                        <input type="text" id="name" name="name" placeholder="Resuma o problema em poucas palavras" maxlength="100" required>
                     </div>
                     <div class="field">
-                        <label for="descricao">Descrição <span class="required" aria-hidden="true">*</span></label>
-                        <textarea id="descricao" name="descricao" rows="5" placeholder="Descreva o que está acontecendo, desde quando e quem é afetado..." maxlength="1000" required></textarea>
+                        <label for="description">Descrição <span class="required" aria-hidden="true">*</span></label>
+                        <textarea id="description" name="description" rows="5" placeholder="Descreva o que está acontecendo, desde quando e quem é afetado..." maxlength="1000" required></textarea>
                     </div>
                     <div class="field">
                         <label for="link">Link</label>
@@ -42,8 +42,8 @@
                     </div>
                     <div class="field-row">
                         <div class="field">
-                            <label for="uf">Estado <span class="required" aria-hidden="true">*</span></label>
-                            <select id="uf" name="uf" required>
+                            <label for="state">Estado <span class="required" aria-hidden="true">*</span></label>
+                            <select id="state" name="state" required>
                                 <option value="" selected disabled>Selecione..</option>
                                 <option value="AC">Acre</option>
                                 <option value="AL">Alagoas</option>
@@ -76,29 +76,29 @@
                         </div>
                         <div class="field">
                             <div class="field-label-row">
-                                <label for="cidade">Município <span class="required" aria-hidden="true">*</span></label>
-                                <p class="field-error" id="cidade-erro" aria-live="polite" hidden></p>
+                                <label for="city">Município <span class="required" aria-hidden="true">*</span></label>
+                                <p class="field-error" id="city-error" aria-live="polite" hidden></p>
                             </div>
-                            <input type="text" id="cidade" name="cidade" list="cidades" placeholder="Selecione uma UF primeiro" autocomplete="off" data-placeholder-pronto="Digite para filtrar a cidade" aria-describedby="cidade-erro" required disabled>
-                            <datalist id="cidades"></datalist>
+                            <input type="text" id="city" name="city" list="cities" placeholder="Selecione uma UF primeiro" autocomplete="off" data-ready-placeholder="Digite para filtrar a cidade" aria-describedby="city-error" required disabled>
+                            <datalist id="cities"></datalist>
                         </div>
                     </div>
                     <div class="field">
-                        <label for="logradouro">Localização <span class="required" aria-hidden="true">*</span></label>
-                        <input type="text" id="logradouro" name="logradouro" placeholder="Local da situação" autocomplete="street-address" maxlength="200" required>
+                        <label for="location">Localização <span class="required" aria-hidden="true">*</span></label>
+                        <input type="text" id="location" name="location" placeholder="Local da situação" autocomplete="street-address" maxlength="200" required>
                     </div>
                     <div class="field">
-                        <label for="referencia">Ponto de referência</label>
-                        <input type="text" id="referencia" name="referencia" placeholder="Ex.: em frente à escola, ao lado do mercado" maxlength="200">
+                        <label for="reference-point">Ponto de referência</label>
+                        <input type="text" id="reference-point" name="reference-point" placeholder="Ex.: em frente à escola, ao lado do mercado" maxlength="200">
                     </div>
                     <div class="field">
-                        <label for="nome">Seu nome <span class="required" aria-hidden="true">*</span></label>
-                        <input type="text" id="nome" name="nome" placeholder="Nome" autocomplete="name" maxlength="100" required aria-describedby="nome-dica">
-                        <p class="field-hint" id="nome-dica">Seu relato é anônimo, seu nome não ficará público.</p>
+                        <label for="person-name">Seu nome <span class="required" aria-hidden="true">*</span></label>
+                        <input type="text" id="person-name" name="person-name" placeholder="Nome" autocomplete="name" maxlength="100" required aria-describedby="person-name-hint">
+                        <p class="field-hint" id="person-name-hint">Seu relato é anônimo, seu nome não ficará público.</p>
                     </div>
                     <p class="form-note"><span class="required" aria-hidden="true">*</span> Campo obrigatório</p>
                     <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
-                    <button type="submit" class="btn-submit" id="btn-enviar">Enviar relato</button>
+                    <button type="submit" class="btn-submit" id="btn-send">Enviar relato</button>
                 </form>
             </section>
         </main>

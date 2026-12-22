@@ -1,124 +1,124 @@
-// Scripts para busca de municípios
+// Scripts para busca de cidades
 
-const selectUf = document.getElementById('uf');
-const campoCidade = document.getElementById('cidade');
-const listaCidades = document.getElementById('cidades');
-const erroCidade = document.getElementById('cidade-erro');
+const stateSelect = document.getElementById('state');
+const cityInput = document.getElementById('city');
+const citiesList = document.getElementById('cities');
+const cityError = document.getElementById('city-error');
 
-const MSG_INVALIDA = 'Escolha uma cidade da lista.';
-const MSG_VAZIA = 'Informe a cidade.';
+const INVALID_CITY_MESSAGE = 'Escolha uma cidade da lista.';
+const EMPTY_CITY_MESSAGE = 'Informe a cidade.';
 
-const cacheCidades = {};
-let cidadesAtuais = [];
+const citiesCache = {};
+let currentCities = [];
 
-function normalizar(texto) {
-    return texto
+function normalizeCityText(text) {
+    return text
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '')
         .toLowerCase()
         .trim();
 }
 
-function encontrarCidade(texto) {
-    const alvo = normalizar(texto);
-    return cidadesAtuais.find((nome) => normalizar(nome) === alvo);
+function findCity(text) {
+    const target = normalizeCityText(text);
+    return currentCities.find((name) => normalizeCityText(name) === target);
 }
 
-function mostrarErro(mensagem) {
-    erroCidade.textContent = mensagem;
-    erroCidade.hidden = false;
-    campoCidade.classList.add('has-error');
+function showCityError(message) {
+    cityError.textContent = message;
+    cityError.hidden = false;
+    cityInput.classList.add('has-error');
 }
 
-function limparErro() {
-    erroCidade.textContent = '';
-    erroCidade.hidden = true;
-    campoCidade.classList.remove('has-error');
+function clearCityError() {
+    cityError.textContent = '';
+    cityError.hidden = true;
+    cityInput.classList.remove('has-error');
 }
 
-function atualizarValidade() {
-    const digitado = campoCidade.value.trim();
-    if (digitado && !encontrarCidade(digitado)) {
-        campoCidade.setCustomValidity(MSG_INVALIDA);
+function updateCityValidity() {
+    const typed = cityInput.value.trim();
+    if (typed && !findCity(typed)) {
+        cityInput.setCustomValidity(INVALID_CITY_MESSAGE);
     } else {
-        campoCidade.setCustomValidity('');
+        cityInput.setCustomValidity('');
     }
 }
 
-function definirEstadoCampo(placeholder, habilitado) {
-    campoCidade.placeholder = placeholder;
-    campoCidade.disabled = !habilitado;
+function setCityFieldState(placeholder, enabled) {
+    cityInput.placeholder = placeholder;
+    cityInput.disabled = !enabled;
 }
 
-function preencherSugestoes(nomes) {
-    const opcoes = nomes.map((nome) => {
-        const opcao = document.createElement('option');
-        opcao.value = nome;
-        return opcao;
+function fillCitySuggestions(names) {
+    const options = names.map((name) => {
+        const option = document.createElement('option');
+        option.value = name;
+        return option;
     });
-    listaCidades.replaceChildren(...opcoes);
+    citiesList.replaceChildren(...options);
 }
 
-async function carregarCidades(uf) {
-    cidadesAtuais = [];
-    preencherSugestoes([]);
-    campoCidade.value = '';
-    limparErro();
-    atualizarValidade();
+async function loadCities(stateCode) {
+    currentCities = [];
+    fillCitySuggestions([]);
+    cityInput.value = '';
+    clearCityError();
+    updateCityValidity();
 
-    if (!uf) {
-        definirEstadoCampo('Selecione uma UF primeiro', false);
+    if (!stateCode) {
+        setCityFieldState('Selecione uma UF primeiro', false);
         return;
     }
 
-    definirEstadoCampo('Carregando cidades...', false);
+    setCityFieldState('Carregando cidades...', false);
 
-    if (!cacheCidades[uf]) {
+    if (!citiesCache[stateCode]) {
         try {
-            const url = `https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios?orderBy=nome`;
-            const resposta = await fetch(url);
-            if (!resposta.ok) throw new Error(`Erro ${resposta.status}`);
-            const municipios = await resposta.json();
-            cacheCidades[uf] = municipios.map((m) => m.nome);
-        } catch (erro) {
-            console.error('Não foi possível carregar as cidades:', erro);
-            if (selectUf.value === uf) {
-                definirEstadoCampo('Não foi possível carregar as cidades', false);
+            const url = `https://servicodados.ibge.gov.br/api/v1/localidades/estados/${stateCode}/municipios?orderBy=nome`;
+            const response = await fetch(url);
+            if (!response.ok) throw new Error(`Error ${response.status}`);
+            const municipalities = await response.json();
+            citiesCache[stateCode] = municipalities.map((municipality) => municipality.nome);
+        } catch (error) {
+            console.error('Could not load the cities:', error);
+            if (stateSelect.value === stateCode) {
+                setCityFieldState('Não foi possível carregar as cidades', false);
             }
             return;
         }
     }
 
-    if (selectUf.value === uf) {
-        cidadesAtuais = cacheCidades[uf];
-        preencherSugestoes(cidadesAtuais);
-        definirEstadoCampo(campoCidade.dataset.placeholderPronto || 'Digite para filtrar a cidade', true);
+    if (stateSelect.value === stateCode) {
+        currentCities = citiesCache[stateCode];
+        fillCitySuggestions(currentCities);
+        setCityFieldState(cityInput.dataset.readyPlaceholder || 'Digite para filtrar a cidade', true);
     }
 }
 
-selectUf.addEventListener('change', () => carregarCidades(selectUf.value));
+stateSelect.addEventListener('change', () => loadCities(stateSelect.value));
 
-campoCidade.addEventListener('input', () => {
-    limparErro();
-    atualizarValidade();
+cityInput.addEventListener('input', () => {
+    clearCityError();
+    updateCityValidity();
 });
 
-campoCidade.addEventListener('change', () => {
-    const digitado = campoCidade.value.trim();
-    const cidade = digitado ? encontrarCidade(digitado) : null;
+cityInput.addEventListener('change', () => {
+    const typed = cityInput.value.trim();
+    const city = typed ? findCity(typed) : null;
 
-    if (cidade) campoCidade.value = cidade;
-    atualizarValidade();
+    if (city) cityInput.value = city;
+    updateCityValidity();
 
-    if (digitado && !cidade) {
-        mostrarErro(MSG_INVALIDA);
+    if (typed && !city) {
+        showCityError(INVALID_CITY_MESSAGE);
     } else {
-        limparErro();
+        clearCityError();
     }
 });
 
-campoCidade.addEventListener('invalid', () => {
-    mostrarErro(campoCidade.value.trim() ? MSG_INVALIDA : MSG_VAZIA);
+cityInput.addEventListener('invalid', () => {
+    showCityError(cityInput.value.trim() ? INVALID_CITY_MESSAGE : EMPTY_CITY_MESSAGE);
 });
 
-carregarCidades(selectUf.value);
+loadCities(stateSelect.value);

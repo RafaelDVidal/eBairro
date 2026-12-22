@@ -1,52 +1,52 @@
 // Scripts da tela de feedback
 
-const TABELA_FEEDBACK = 'feedback';
+const FEEDBACK_TABLE = 'feedback';
 
-const formFeedback = document.getElementById('form-feedback');
-const botaoEnviar = document.getElementById('btn-enviar');
-const avisoEnvio = document.getElementById('form-status');
+const feedbackForm = document.getElementById('form-feedback');
+const sendButton = document.getElementById('btn-send');
+const formStatus = document.getElementById('form-status');
 
-function mostrarAviso(texto, tipo) {
-    avisoEnvio.textContent = texto;
-    avisoEnvio.className = `form-status form-status--${tipo}`;
-    avisoEnvio.hidden = false;
+function showStatus(text, type) {
+    formStatus.textContent = text;
+    formStatus.className = `form-status form-status--${type}`;
+    formStatus.hidden = false;
 }
 
-function esconderAviso() {
-    avisoEnvio.hidden = true;
-    avisoEnvio.textContent = '';
+function hideStatus() {
+    formStatus.hidden = true;
+    formStatus.textContent = '';
 }
 
-formFeedback.addEventListener('submit', async (evento) => {
-    evento.preventDefault();
-    esconderAviso();
+feedbackForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    hideStatus();
 
     const feedback = {
-        person_name: document.getElementById('nome').value.trim(),
-        source: document.getElementById('origem').value,
-        feedback: document.getElementById('mensagem').value.trim(),
+        person_name: document.getElementById('person-name').value.trim(),
+        source: document.getElementById('source').value,
+        feedback: document.getElementById('message').value.trim(),
     };
 
     if (!feedback.person_name || !feedback.feedback) {
-        mostrarAviso('Preencha o seu nome e o feedback.', 'erro');
+        showStatus('Preencha o seu nome e o feedback.', 'error');
         return;
     }
 
-    botaoEnviar.disabled = true;
-    const textoOriginal = botaoEnviar.textContent;
-    botaoEnviar.textContent = 'Enviando...';
+    sendButton.disabled = true;
+    const originalText = sendButton.textContent;
+    sendButton.textContent = 'Enviando...';
 
     try {
-        const { error } = await db.from(TABELA_FEEDBACK).insert(feedback);
+        const { error } = await db.from(FEEDBACK_TABLE).insert(feedback);
         if (error) throw error;
 
-        formFeedback.reset();
-        mostrarAviso('Feedback enviado! Muito obrigado pela sua contribuição.', 'ok');
-    } catch (erro) {
-        console.error('Erro ao enviar o feedback:', erro);
-        mostrarAviso('Não foi possível enviar o feedback. Tente novamente em instantes.', 'erro');
+        feedbackForm.reset();
+        showStatus('Feedback enviado! Muito obrigado pela sua contribuição.', 'ok');
+    } catch (error) {
+        console.error('Error sending the feedback:', error);
+        showStatus('Não foi possível enviar o feedback. Tente novamente em instantes.', 'error');
     } finally {
-        botaoEnviar.disabled = false;
-        botaoEnviar.textContent = textoOriginal;
+        sendButton.disabled = false;
+        sendButton.textContent = originalText;
     }
 });

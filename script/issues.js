@@ -1,4 +1,4 @@
-// Scripts para a tela de listagens das situações
+// Scripts da tela de listagem de situações em cards e busca de situações
 
 const LIST_COLUMNS = 'id, created_at, name, state, municipality, location, solved';
 const MAX_ROWS = 1000;
@@ -34,7 +34,7 @@ function renderIssues(issues, reachedLimit) {
     issueList.replaceChildren(...issues.map(createIssueCard));
 
     if (issues.length === 0) {
-        resultsSummary.textContent = 'Nenhuma situação foi encontrada.';
+        resultsSummary.textContent = 'Nenhuma situação encontrada com esses filtros.';
         return;
     }
 
@@ -48,12 +48,12 @@ function renderIssues(issues, reachedLimit) {
 async function searchIssues() {
     const requestId = ++lastRequestId;
 
-    const state = document.getElementById('uf').value;
+    const state = stateSelect.value;
     const status = document.getElementById('status').value;
     const keywords = normalizeText(document.getElementById('keyword').value).split(/\s+/).filter(Boolean);
 
-    const typedCity = campoCidade.value.trim();
-    const municipality = typedCity ? encontrarCidade(typedCity) || typedCity : '';
+    const typedCity = cityInput.value.trim();
+    const municipality = typedCity ? findCity(typedCity) || typedCity : '';
 
     searchButton.disabled = true;
     resultsSummary.textContent = 'Carregando situações...';

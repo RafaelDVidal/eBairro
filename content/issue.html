@@ -33,9 +33,34 @@
         <footer>
             <h3>2026 &copy; Rafael D. Vidal</h3>
         </footer>
+        <dialog class="modal" id="solution-dialog" aria-labelledby="solution-title">
+            <form class="modal-form" id="solution-form">
+                <h2 id="solution-title">Solicitar status de resolvido</h2>
+                <p class="modal-intro">Conte o que foi feito para resolver este problema. Nossa equipe vai analisar antes de atualizar a situação.</p>
+                <div class="field">
+                    <label for="solution-name">Seu nome <span class="required" aria-hidden="true">*</span></label>
+                    <input type="text" id="solution-name" name="name" placeholder="Nome" autocomplete="name" maxlength="100" required>
+                </div>
+                <div class="field">
+                    <label for="solution-description">Descrição <span class="required" aria-hidden="true">*</span></label>
+                    <textarea id="solution-description" name="description" rows="4" placeholder="Como o problema foi resolvido?" maxlength="1000" required></textarea>
+                </div>
+                <div class="field">
+                    <label for="solution-link">Link</label>
+                    <input type="text" inputmode="url" id="solution-link" name="link" placeholder="Se tiver, envie um link para mídias sobre (opcional)" maxlength="500" autocomplete="off">
+                </div>
+                <p class="form-note"><span class="required" aria-hidden="true">*</span> Campo obrigatório</p>
+                <p class="form-status" id="solution-status" role="status" aria-live="polite" hidden></p>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="solution-cancel">Cancelar</button>
+                    <button type="submit" class="btn-submit" id="solution-submit">Enviar solicitação</button>
+                </div>
+            </form>
+        </dialog>
         <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
         <script src="../script/supabase-client.js"></script>
         <script src="../script/issue-common.js"></script>
+        <script src="../script/solution-request.js"></script>
         <script src="../script/issue-detail.js"></script>
     </body>
 </html>

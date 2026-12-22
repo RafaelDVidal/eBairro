@@ -29,26 +29,26 @@
                 <p class="feedback-intro">Muito obrigado pela sua visita! Agora conte como você chegou até aqui e o que achou desta ideia.</p>
                 <form class="feedback-form" id="form-feedback">
                     <div class="field">
-                        <label for="nome">Seu nome <span class="required" aria-hidden="true">*</span></label>
-                        <input type="text" id="nome" name="nome" placeholder="Nome" autocomplete="name" maxlength="100" required>
+                        <label for="person-name">Seu nome <span class="required" aria-hidden="true">*</span></label>
+                        <input type="text" id="person-name" name="person-name" placeholder="Nome" autocomplete="name" maxlength="100" required>
                     </div>
                     <div class="field">
-                        <label for="origem">Como você chegou ao sistema? <span class="required" aria-hidden="true">*</span></label>
-                        <select id="origem" name="origem" required>
+                        <label for="source">Como você chegou ao sistema? <span class="required" aria-hidden="true">*</span></label>
+                        <select id="source" name="source" required>
                             <option value="" selected disabled>Selecione uma opção</option>
                             <option value="linkedin">LinkedIn</option>
                             <option value="github">GitHub</option>
-                            <option value="terceiros">Terceiros</option>
-                            <option value="outros">Outros</option>
+                            <option value="third_party">Terceiros</option>
+                            <option value="other">Outros</option>
                         </select>
                     </div>
                     <div class="field">
-                        <label for="mensagem">O seu feedback <span class="required" aria-hidden="true">*</span></label>
-                        <textarea id="mensagem" name="mensagem" rows="6" placeholder="Informe aqui o que achou de nossa ideia e de sua experiência com o sistema." maxlength="2000" required></textarea>
+                        <label for="message">O seu feedback <span class="required" aria-hidden="true">*</span></label>
+                        <textarea id="message" name="message" rows="6" placeholder="Informe aqui o que achou desta ideia e de sua experiência com o sistema." maxlength="2000" required></textarea>
                     </div>
                     <p class="form-note"><span class="required" aria-hidden="true">*</span> Campo obrigatório</p>
                     <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
-                    <button type="submit" class="btn-submit" id="btn-enviar">Enviar feedback</button>
+                    <button type="submit" class="btn-submit" id="btn-send">Enviar feedback</button>
                 </form>
             </section>
         </main>
