@@ -81,7 +81,7 @@ async function loadCities(stateCode) {
             const municipalities = await response.json();
             citiesCache[stateCode] = municipalities.map((municipality) => municipality.nome);
         } catch (error) {
-            console.error('Could not load the cities:', error);
+            console.error('Não foi possível carregar as cidades:', error);
             if (stateSelect.value === stateCode) {
                 setCityFieldState('Não foi possível carregar as cidades', false);
             }

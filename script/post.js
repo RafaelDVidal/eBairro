@@ -26,12 +26,12 @@ function normalizeLink(text) {
     let url = text;
     if (!/^https?:\/\//i.test(url)) {
         const hasOtherScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(url) || /^(javascript|data|vbscript|file|mailto|tel|blob):/i.test(url);
-        if (hasOtherScheme) throw new Error('Link scheme not allowed');
+        if (hasOtherScheme) throw new Error('Esquema de link não autorizado');
         url = 'https://' + url;
     }
 
     const address = new URL(url);
-    if (!address.hostname.includes('.')) throw new Error('Address without a domain');
+    if (!address.hostname.includes('.')) throw new Error('Endereço sem domínio');
     return url;
 }
 
@@ -74,7 +74,7 @@ issueForm.addEventListener('submit', async (event) => {
         loadCities('');
         showStatus('Relato enviado! Ele será analisado antes de ser publicado.', 'ok');
     } catch (error) {
-        console.error('Error sending the issue:', error);
+        console.error('Erro ao enviar o relato:', error);
         showStatus('Não foi possível enviar o relato. Tente novamente em instantes.', 'error');
     } finally {
         sendButton.disabled = false;

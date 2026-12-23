@@ -7,13 +7,14 @@ async function goToLogin() {
     window.location.replace(LOGIN_PAGE);
 }
 
-(async () => {
+const managerAccess = (async () => {
     const { data, error } = await db.auth.getUser();
     if (error || !data.user) {
         goToLogin();
-        return;
+        return false;
     }
     document.documentElement.hidden = false;
+    return true;
 })();
 
 db.auth.onAuthStateChange((event) => {

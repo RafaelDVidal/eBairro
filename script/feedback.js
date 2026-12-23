@@ -43,7 +43,7 @@ feedbackForm.addEventListener('submit', async (event) => {
         feedbackForm.reset();
         showStatus('Feedback enviado! Muito obrigado pela sua contribuição.', 'ok');
     } catch (error) {
-        console.error('Error sending the feedback:', error);
+        console.error('Erro ao enviar o feedback:', error);
         showStatus('Não foi possível enviar o feedback. Tente novamente em instantes.', 'error');
     } finally {
         sendButton.disabled = false;

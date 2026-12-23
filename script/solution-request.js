@@ -29,12 +29,12 @@ function normalizeLink(text) {
     let url = text;
     if (!/^https?:\/\//i.test(url)) {
         const hasOtherScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(url) || /^(javascript|data|vbscript|file|mailto|tel|blob):/i.test(url);
-        if (hasOtherScheme) throw new Error('Link scheme not allowed');
+        if (hasOtherScheme) throw new Error('Esquema de link não autorizado');
         url = 'https://' + url;
     }
 
     const address = new URL(url);
-    if (!address.hostname.includes('.')) throw new Error('Address without a domain');
+    if (!address.hostname.includes('.')) throw new Error('Endereço sem domínio');
     return url;
 }
 
@@ -116,7 +116,7 @@ solutionForm.addEventListener('submit', async (event) => {
         confirmation.textContent = 'Solicitação enviada! Nossa equipe vai analisá-la antes de atualizar a situação.';
         currentBlock.replaceChildren(confirmation);
     } catch (error) {
-        console.error('Error sending the solution request:', error);
+        console.error('Erro ao enviar requisição:', error);
         showSolutionStatus('Não foi possível enviar a solicitação. Tente novamente em instantes.', 'error');
     } finally {
         solutionSubmit.disabled = false;

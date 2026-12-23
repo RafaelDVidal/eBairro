@@ -11,15 +11,28 @@
         <link rel="icon" type="image/x-icon" href="../assets/icon.ico">
     </head>
     <body>
+        <header class="nav-only">
+            <nav class="navbar" aria-label="Situações dos gestores">
+                <a href="#all" data-filter="all">Todos</a>
+                <a href="#awaiting" data-filter="awaiting">Aguardando publicação</a>
+                <a href="#published" data-filter="published">Publicadas</a>
+                <a href="#rejected" data-filter="rejected">Rejeitadas</a>
+            </nav>
+        </header>
         <main>
-            <section class="feedback">
-                <h1>Painel dos gestores</h1>
-                <p class="feedback-intro">Você está logado. Aqui ficarão os relatos pendentes para publicar ou rejeitar.</p>
-                <button type="button" class="btn-submit" data-logout>Sair</button>
+            <section class="projects">
+                <div class="manager-title-row">
+                    <h1>Painel dos gestores</h1>
+                    <button type="button" class="btn-logout" data-logout>Sair</button>
+                </div>
+                <p class="results-summary" id="results-summary" role="status" aria-live="polite">Carregando situações...</p>
+                <ul class="issue-list" id="issue-list"></ul>
             </section>
         </main>
         <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
         <script src="../script/supabase-client.js"></script>
         <script src="../script/auth-guard.js"></script>
+        <script src="../script/issue-common.js"></script>
+        <script src="../script/manager.js"></script>
     </body>
 </html>

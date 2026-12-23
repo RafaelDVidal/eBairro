@@ -829,3 +829,231 @@ footer h3 + h3 {
         transition: none;
     }
 }
+
+header.nav-only {
+    grid-template-columns: 1fr;
+    justify-items: center;
+}
+
+header.nav-only .navbar {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.navbar a[aria-current="page"] {
+    color: white;
+    background-color: var(--teal);
+}
+
+.manager-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+}
+
+.btn-logout {
+    padding: 8px 22px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--mist);
+    background-color: transparent;
+    border: 2px solid var(--mist);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-logout:hover {
+    color: var(--teal);
+    background-color: var(--mist);
+}
+
+.btn-logout:focus-visible {
+    outline: 3px solid var(--leaf);
+    outline-offset: 3px;
+}
+
+.badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+}
+
+.status-badge--awaiting {
+    color: #2f4858;
+    background-color: #dde8ee;
+}
+
+.status-badge--published {
+    color: #14424f;
+    background-color: #cfe8ee;
+}
+
+.status-badge--rejected {
+    color: #8a2f1d;
+    background-color: #f8dcd5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-logout {
+        transition: none;
+    }
+}
+
+.action-group {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #c6d3cd;
+}
+
+.action-title {
+    margin: 0 0 14px;
+    font-family: var(--font-title);
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.action-note {
+    margin: 12px 0 0;
+    font-size: 0.9rem;
+    color: #4a6068;
+}
+
+.action-buttons + .action-note {
+    margin-top: 12px;
+}
+
+.action-error {
+    margin-top: 20px;
+}
+
+.btn-action {
+    padding: 10px 26px;
+    font: inherit;
+    font-weight: 700;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-action:focus-visible {
+    outline: 3px solid var(--leaf);
+    outline-offset: 3px;
+}
+
+.btn-action:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-action--publish {
+    color: white;
+    background-color: var(--teal);
+    border-color: var(--teal);
+}
+
+.btn-action--publish:hover:not(:disabled) {
+    background-color: var(--teal-deep);
+    border-color: var(--teal-deep);
+}
+
+.btn-action--solve {
+    color: white;
+    background-color: #2e7d32;
+    border-color: #2e7d32;
+}
+
+.btn-action--solve:hover:not(:disabled) {
+    background-color: #1f5a2b;
+    border-color: #1f5a2b;
+}
+
+.btn-action--reject {
+    color: #8a2f1d;
+    background-color: transparent;
+    border-color: #8a2f1d;
+}
+
+.btn-action--reject:hover:not(:disabled) {
+    color: white;
+    background-color: #8a2f1d;
+}
+
+.btn-action--pending {
+    color: #8a4b00;
+    background-color: transparent;
+    border-color: #8a4b00;
+}
+
+.btn-action--pending:hover:not(:disabled) {
+    color: white;
+    background-color: #8a4b00;
+}
+
+.request-heading {
+    margin: 0 0 12px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.request-list {
+    display: grid;
+    gap: 12px;
+    margin: 0 0 18px;
+    padding: 0;
+    list-style: none;
+}
+
+.request-card {
+    padding: 14px 16px;
+    border-left: 4px solid var(--leaf);
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 6px 14px -10px rgba(0, 0, 0, 0.4);
+}
+
+.request-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin-bottom: 6px;
+}
+
+.request-person {
+    font-weight: 700;
+}
+
+.request-date {
+    font-size: 0.85rem;
+    color: #4a6068;
+}
+
+.request-description {
+    margin: 0;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.request-link {
+    margin: 8px 0 0;
+    overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-action {
+        transition: none;
+    }
+}

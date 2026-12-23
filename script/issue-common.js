@@ -1,4 +1,4 @@
-// Scripts específicos para filtros de cards de situações e montagem dos cards
+// Scripts de detalhamento de situações e outros
 
 const STATE_NAMES = {
     AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará',
@@ -52,4 +52,93 @@ function createPlaceLine(state, municipality) {
     text.textContent = `${municipality}, ${getStateName(state)}`;
     line.append(text);
     return line;
+}
+
+const ISSUE_LIST_COLUMNS = 'id, created_at, name, state, municipality, location, solved';
+const MAX_LIST_ROWS = 1000;
+
+const PUBLICATION_LABELS = { awaiting: 'Aguardando publicação', published: 'Publicada', rejected: 'Rejeitada' };
+
+function getPublicationState(issue) {
+    if (issue.rejected) return 'rejected';
+    if (issue.published) return 'published';
+    return 'awaiting';
+}
+
+function createPublicationBadge(issue) {
+    const state = getPublicationState(issue);
+    const badge = document.createElement('span');
+    badge.className = `status-badge status-badge--${state}`;
+    badge.textContent = PUBLICATION_LABELS[state];
+    return badge;
+}
+
+function createIssueCard(issue, detailPage) {
+    const item = document.createElement('li');
+
+    const card = document.createElement('a');
+    card.className = 'issue-card';
+    card.href = `${detailPage}?id=${encodeURIComponent(issue.id)}`;
+
+    const title = document.createElement('h2');
+    title.className = 'issue-card-title';
+    title.textContent = issue.name;
+
+    const address = document.createElement('p');
+    address.className = 'issue-card-address';
+    address.textContent = issue.location;
+
+    card.append(title, createPlaceLine(issue.state, issue.municipality), address, createStatusBadge(issue.solved));
+    item.append(card);
+    return item;
+}
+
+function renderIssueList({ listElement, summaryElement, issues, reachedLimit, detailPage, emptyMessage }) {
+    listElement.replaceChildren(...issues.map((issue) => createIssueCard(issue, detailPage)));
+
+    if (issues.length === 0) {
+        summaryElement.textContent = emptyMessage || 'Nenhuma situação encontrada com esses filtros.';
+        return;
+    }
+
+    const noun = issues.length === 1 ? 'situação encontrada' : 'situações encontradas';
+    summaryElement.textContent = `${issues.length} ${noun}`;
+    if (reachedLimit) {
+        summaryElement.textContent += ' (resultado limitado, refine a busca para ver mais)';
+    }
+}
+
+function formatDate(isoDate) {
+    return new Date(isoDate).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+}
+
+function isSafeUrl(text) {
+    try {
+        const url = new URL(text);
+        return url.protocol === 'https:' || url.protocol === 'http:';
+    } catch {
+        return false;
+    }
+}
+
+function addDetail(list, label, value, extraClass) {
+    const term = document.createElement('dt');
+    term.textContent = label;
+
+    const description = document.createElement('dd');
+    if (extraClass) description.className = extraClass;
+    description.append(value);
+
+    list.append(term, description);
+}
+
+function createLink(url) {
+    if (!isSafeUrl(url)) return url;
+    const anchor = document.createElement('a');
+    anchor.className = 'detail-link';
+    anchor.href = url;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    anchor.textContent = url;
+    return anchor;
 }

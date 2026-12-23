@@ -43,7 +43,7 @@ loginForm.addEventListener('submit', async (event) => {
 
         window.location.replace(MANAGER_PAGE);
     } catch (error) {
-        console.error('Error signing in:', error);
+        console.error('Erro ao tentar logar:', error);
         showStatus(getErrorMessage(error), 'error');
         loginButton.disabled = false;
         loginButton.textContent = originalText;
